@@ -40,6 +40,11 @@ repositories {
     mavenCentral()
 }
 
+// Blockbench glTF exports sit next to the models for reference; the game only loads .blockymodel.
+tasks.named<ProcessResources>("processResources") {
+    exclude("**/*.glb", "**/*.gltf")
+}
+
 tasks.named<Jar>("jar") {
     archiveBaseName.set(rootProject.name)
     archiveVersion.set(project.property("version").toString())

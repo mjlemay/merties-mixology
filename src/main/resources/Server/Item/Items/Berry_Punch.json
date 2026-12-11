@@ -90,11 +90,11 @@
     }
   },
   "BlockType": {
-    "CustomModel": "Items/cocktail_berry_solo_cup.blockymodel",
+    "CustomModel": "Items/mm_solo_cup.blockymodel",
     "CustomModelScale": 0.8,
     "CustomModelTexture": [
       {
-        "Texture": "BlockTextures/cocktail_solo_cup.png",
+        "Texture": "BlockTextures/mm_solo_cup.png",
         "Weight": 1
       }
     ],
