@@ -1,0 +1,5 @@
+# Effect lines shown in the drink tooltips. Each drink's ApplyEffect interactions point here with TooltipKey.
+# Parameters filled in by the game: value, interval, durationClockStyle, durationSeconds, total.
+tooltips.instantHeal = Instantly restores <color is="#ffffff">{value}</color> health.
+tooltips.staminaRegen = <color is="#ffffff">Stimulated</color> +{value} stamina every {interval} {interval, plural, one {second} other {seconds}} ({durationClockStyle})
+tooltips.healthDrain = <color is="#ffffff">Intoxicated</color> {value} health every {interval} {interval, plural, one {second} other {seconds}} ({durationClockStyle})

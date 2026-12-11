@@ -11,14 +11,18 @@
   "Quality": "Uncommon",
   "MaxStack": 16,
   "Consumable": true,
-  "PlayerAnimationsId": "Item",
+  "PlayerAnimationsId": "Mixology_Drink",
   "InteractionVars": {
     "Consume_Charge": {
       "Interactions": [
         {
           "Parent": "Consume_Charge_Food_T1_Inner",
           "Effects": {
-            "ItemAnimationId": "Consume"
+            "ItemAnimationId": "Consume",
+            "LocalSoundEventId": "SFX_Drink_Gulps_Local",
+            "WorldSoundEventId": "SFX_Drink_Gulps",
+            "ClearAnimationOnFinish": true,
+            "ClearSoundEventOnFinish": true
           }
         }
       ]
@@ -34,6 +38,7 @@
       "Interactions": [
         {
           "Type": "ApplyEffect",
+          "TooltipKey": "merties_mixology.tooltips.instantHeal",
           "EffectId": {
             "StatModifiers": {
               "Health": 25
@@ -43,6 +48,7 @@
         },
         {
           "Type": "ApplyEffect",
+          "TooltipKey": "merties_mixology.tooltips.healthDrain",
           "EffectId": {
             "StatModifiers": {
               "Health": -1
@@ -56,6 +62,7 @@
         },
         {
           "Type": "ApplyEffect",
+          "TooltipKey": "merties_mixology.tooltips.staminaRegen",
           "EffectId": {
             "StatModifiers": {
               "Stamina": 5
@@ -92,6 +99,8 @@
   "BlockType": {
     "CustomModel": "Items/mm_solo_cup.blockymodel",
     "CustomModelScale": 0.8,
+    "Opacity": "Transparent",
+    "RequiresAlphaBlending": true,
     "CustomModelTexture": [
       {
         "Texture": "BlockTextures/mm_solo_cup.png",
