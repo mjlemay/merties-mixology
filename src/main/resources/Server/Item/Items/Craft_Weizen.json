@@ -39,39 +39,17 @@
         {
           "Type": "ApplyEffect",
           "TooltipKey": "merties_mixology.tooltips.instantHeal",
-          "EffectId": {
-            "StatModifiers": {
-              "Health": 25
-            },
-            "StatusEffectIcon": "UI/StatusEffects/Health_Potion.png"
-          }
+          "EffectId": "Mixology_Drink_Heal"
         },
         {
           "Type": "ApplyEffect",
           "TooltipKey": "merties_mixology.tooltips.healthDrain",
-          "EffectId": {
-            "StatModifiers": {
-              "Health": -1
-            },
-            "Duration": 30,
-            "DamageCalculatorCooldown": 2,
-            "Debuff": true,
-            "StatusEffectIcon": "UI/StatusEffects/Poison.png",
-            "OverlapBehavior": "Extend"
-          }
+          "EffectId": "Mixology_Intoxicated"
         },
         {
           "Type": "ApplyEffect",
           "TooltipKey": "merties_mixology.tooltips.staminaRegen",
-          "EffectId": {
-            "StatModifiers": {
-              "Stamina": 5
-            },
-            "Duration": 30,
-            "DamageCalculatorCooldown": 2,
-            "StatusEffectIcon": "UI/StatusEffects/Stamina.png",
-            "OverlapBehavior": "Extend"
-          }
+          "EffectId": "Mixology_Stimulated"
         }
       ]
     },

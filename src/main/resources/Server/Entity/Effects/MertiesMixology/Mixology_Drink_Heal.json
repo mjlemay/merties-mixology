@@ -1,0 +1,6 @@
+{
+  "StatModifiers": {
+    "Health": 25
+  },
+  "StatusEffectIcon": "UI/StatusEffects/Health_Potion.png"
+}

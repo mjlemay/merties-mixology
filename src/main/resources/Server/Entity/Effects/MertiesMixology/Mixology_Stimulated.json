@@ -1,0 +1,9 @@
+{
+  "StatModifiers": {
+    "Stamina": 5
+  },
+  "Duration": 30,
+  "DamageCalculatorCooldown": 2,
+  "StatusEffectIcon": "UI/StatusEffects/Stamina.png",
+  "OverlapBehavior": "Overwrite"
+}

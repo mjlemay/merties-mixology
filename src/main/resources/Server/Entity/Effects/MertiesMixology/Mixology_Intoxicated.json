@@ -1,0 +1,10 @@
+{
+  "StatModifiers": {
+    "Health": -1
+  },
+  "Duration": 30,
+  "DamageCalculatorCooldown": 2,
+  "Debuff": true,
+  "StatusEffectIcon": "UI/StatusEffects/Poison.png",
+  "OverlapBehavior": "Overwrite"
+}

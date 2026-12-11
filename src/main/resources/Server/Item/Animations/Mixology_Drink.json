@@ -111,6 +111,67 @@
       "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Fly_Fly_Fast.blockyanim",
       "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Fly/Fly_Fast_FPS.blockyanim"
     },
+    "SwimIdle": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Idle_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Idle.blockyanim",
+      "Looping": true
+    },
+    "Swim": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_FPS.blockyanim",
+      "Speed": 0.6,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim.blockyanim",
+      "Looping": true
+    },
+    "SwimBackward": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Backward_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Backward.blockyanim",
+      "Looping": true
+    },
+    "SwimFast": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Fast_FPS.blockyanim",
+      "Speed": 0.6,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Fast.blockyanim",
+      "Looping": true
+    },
+    "SwimJump": {
+      "BlendingDuration": 0.1,
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Jump_FPS.blockyanim",
+      "Speed": 0.8,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Jump.blockyanim",
+      "Looping": false
+    },
+    "SwimFloat": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Float_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Float.blockyanim",
+      "Looping": true
+    },
+    "SwimSink": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Sink_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Sink.blockyanim",
+      "Looping": true
+    },
+    "SwimDive": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Dive_FPS.blockyanim",
+      "Speed": 0.6,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Dive.blockyanim",
+      "Looping": true
+    },
+    "SwimDiveBackward": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Dive_Backward_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Dive_Backward.blockyanim",
+      "Looping": true
+    },
+    "SwimDiveFast": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Swim/Swim_Dive_Fast_FPS.blockyanim",
+      "Speed": 0.6,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Swim_Swim_Dive_Fast.blockyanim",
+      "Looping": true
+    },
     "FluidIdle": {
       "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Idle_FPS.blockyanim",
       "Speed": 0.3,
@@ -135,9 +196,82 @@
       "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Run.blockyanim",
       "Looping": true
     },
+    "ClimbIdle": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Climb/Climb_Idle_FPS.blockyanim",
+      "Speed": 0.5,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Climb_Climb_Idle.blockyanim",
+      "Looping": true
+    },
+    "ClimbUp": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Climb/Climb_Up_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Climb_Climb_Up.blockyanim",
+      "Looping": true
+    },
+    "ClimbDown": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Climb/Climb_Down_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Climb_Climb_Down.blockyanim",
+      "Looping": true
+    },
+    "ClimbLeft": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Climb/Climb_Left_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Climb_Climb_Left.blockyanim",
+      "Looping": true
+    },
+    "ClimbRight": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Climb/Climb_Right_FPS.blockyanim",
+      "Speed": 1,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Climb_Climb_Right.blockyanim",
+      "Looping": true
+    },
+    "Build": {
+      "BlendingDuration": 0.1,
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Build/Build_FPS.blockyanim",
+      "Speed": 1.5,
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Build_Build.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Build_Build_Moving.blockyanim"
+    },
+    "Interact": {
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Interact_FPS.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Interact.blockyanim",
+      "Speed": 1,
+      "BlendingDuration": 0.1
+    },
+    "Throw": {
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Throw_Throw.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Throw_Throw_Moving.blockyanim",
+      "ThirdPersonFace": "Characters/Animations/Expressions/Frown.blockyanim",
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Throw/Throw_FPS.blockyanim",
+      "KeepPreviousFirstPersonAnimation": true,
+      "Speed": 1,
+      "BlendingDuration": 0.1
+    },
+    "SwingRight": {
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Swing_Right_Swing_Right.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Swing_Right_Swing_Right_Moving.blockyanim",
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Swing_Right/Swing_Right_FPS.blockyanim",
+      "Speed": 1.5,
+      "BlendingDuration": 0.1
+    },
+    "SwingLeft": {
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Swing_Left_Swing_Left.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Swing_Left_Swing_Left_Moving.blockyanim",
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Swing_Left/Swing_Left_FPS.blockyanim",
+      "Speed": 1.5,
+      "BlendingDuration": 0.1
+    },
+    "SwingDown": {
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Swing_Down_Swing_Down.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Swing_Down_Swing_Down_Moving.blockyanim",
+      "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Swing_Down/Swing_Down_FPS.blockyanim",
+      "Speed": 1.5,
+      "BlendingDuration": 0.1
+    },
     "Consume": {
       "FirstPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink_FPS.blockyanim",
-      "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPerson/Attacks_Drink_Drink.blockyanim",
       "Speed": 1,
       "Looping": true
     }
