@@ -60,9 +60,9 @@ SETS = {
     "Mixology_Solo_Cup": ("SoloCup", NO_SHIFT, NO_SHIFT, NO_SHIFT),
     # The champagne flute is tall, so it sits lower in the hand than the other stemmed glasses.
     # While drinking it is held further out from the hand, which brings it up to the mouth, and a
-    # little lower in the hand and 2 to the player's right so its rim does not go into the face. Checked in game: 3 lower in
+    # little lower in the hand and 2 toward the body's center line so its rim does not go into the face. Checked in game: 3 lower in
     # the hand with nothing outward put it at the neck.
-    "Mixology_Flute": ("Flute", (-2, 2, -2.5), (0, 0, -4), (2, -3, -1.5)),
+    "Mixology_Flute": ("Flute", (-2, 2, -2.5), (0, 0, -4), (-2, -3, -1.5)),
 }
 
 # These kinds of animation hold the arm in the carrying pose. Swimming, climbing and one-off
