@@ -90,10 +90,10 @@ def forward(degrees):
 def outward(degrees):
     """A turn about the upright (Y) axis that swings a raised right arm out to the player's right.
 
-    The right arm is on the positive X side: the drink shifts above move toward the body's center
-    line with negative x.
+    Checked in game: a positive turn about Y swings the raised arm in toward the body, so outward
+    is the negative direction.
     """
-    half = math.radians(degrees) / 2
+    half = math.radians(-degrees) / 2
     return (0, math.sin(half), 0, math.cos(half))
 
 
