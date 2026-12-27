@@ -52,13 +52,15 @@ TOAST_FPS_ARM_SHIFT = (0, 4, 6)
 # sideways toward the body's center line, positive y moves it back along the hand toward the wrist,
 # z is across the palm, which is up and down while the drink is carried (negative is lower).
 # A set with no first-person shift uses the vanilla first-person animations as they are.
+# The last entry is a further third-person shift used only while drinking.
 NO_SHIFT = (0, 0, 0)
 SETS = {
-    "Mixology_Drink": ("", (-2, 2, 0), NO_SHIFT),
+    "Mixology_Drink": ("", (-2, 2, 0), NO_SHIFT, NO_SHIFT),
     # The solo cup already lines up with the mouth at the vanilla position.
-    "Mixology_Solo_Cup": ("SoloCup", NO_SHIFT, NO_SHIFT),
-    # The champagne flute is tall, so it sits lower in the hand than the other stemmed glasses.
-    "Mixology_Flute": ("Flute", (-2, 2, -2.5), (0, 0, -4)),
+    "Mixology_Solo_Cup": ("SoloCup", NO_SHIFT, NO_SHIFT, NO_SHIFT),
+    # The champagne flute is tall, so it sits lower in the hand than the other stemmed glasses, and
+    # lower again while drinking so its rim does not go into the face.
+    "Mixology_Flute": ("Flute", (-2, 2, -2.5), (0, 0, -4), (0, 0, -3)),
 }
 
 # These kinds of animation hold the arm in the carrying pose. Swimming, climbing and one-off
@@ -221,11 +223,11 @@ def empty_node():
 def main():
     assets = zipfile.ZipFile(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_ASSETS)
     item_set = json.loads(assets.read("Server/Item/Animations/Item.json"))
-    for set_name, (suffix, shift, first_person_shift) in SETS.items():
-        build_set(assets, item_set, set_name, suffix, shift, first_person_shift)
+    for set_name, (suffix, shift, first_person_shift, drinking_shift) in SETS.items():
+        build_set(assets, item_set, set_name, suffix, shift, first_person_shift, drinking_shift)
 
 
-def build_set(assets, item_set, set_name, suffix, shift, first_person_shift):
+def build_set(assets, item_set, set_name, suffix, shift, first_person_shift, drinking_shift):
     animation_folder = ANIMATION_ROOT + "ThirdPerson" + suffix
     first_person_folder = ANIMATION_ROOT + "FirstPerson" + suffix
     target_folder = os.path.join(RESOURCES, "Common", animation_folder)
@@ -272,7 +274,8 @@ def build_set(assets, item_set, set_name, suffix, shift, first_person_shift):
     drink = dict(DRINK_ANIMATION)
     animation = json.loads(assets.read("Common/" + drink["ThirdPerson"]))
     # The potion animation puts the item at its own spot in the hand, so it needs the shift too.
-    if shift_position(animation["nodeAnimations"].get("R-Attachment"), shift):
+    while_drinking = tuple(a + b for a, b in zip(shift, drinking_shift))
+    if shift_position(animation["nodeAnimations"].get("R-Attachment"), while_drinking):
         write_animation(target_folder, "Attacks_Drink_Drink.blockyanim", animation)
         drink["ThirdPerson"] = animation_folder + "/Attacks_Drink_Drink.blockyanim"
     if any(first_person_shift):
