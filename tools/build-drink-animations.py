@@ -39,9 +39,12 @@ TOAST_FOREARM_FORWARD_DEGREES = 15
 TOAST_ARM_OUTWARD_DEGREES = 15
 # How far the level hand then turns back in toward the body, measured from where the arm points.
 TOAST_WRIST_INWARD_DEGREES = 30
-# First person: how far the arm moves from its vanilla idle spot on screen. Positive x is toward
-# the center of the screen, positive y is up, positive z is away from the camera.
-TOAST_FPS_ARM_SHIFT = (4, 24, 9)
+# First person: the arm tips up from its vanilla idle angle by this much, turning at the shoulder,
+# so the hand rises without the cut-off end of the arm coming into view.
+TOAST_FPS_ARM_FORWARD_DEGREES = 35
+# First person: how far the whole arm also moves from its vanilla idle spot on screen. Positive y
+# is up, positive z is away from the camera. Much more than this shows the end of the arm.
+TOAST_FPS_ARM_SHIFT = (0, 4, 6)
 
 # One animation set per way of holding a drink: set name -> (folder suffix for its animations,
 # where the drink sits in the hand in third person, the same for first person). Each position is
@@ -115,6 +118,14 @@ def undo(turn):
     return (-x, -y, -z, w)
 
 
+def first_turn(node):
+    """The turn in a bone's first orientation keyframe, or no turn if it has none."""
+    if not node or not node["orientation"]:
+        return (0, 0, 0, 1)
+    delta = node["orientation"][0]["delta"]
+    return tuple(delta[axis] for axis in "xyzw")
+
+
 def keyframes(turn):
     return [
         {
@@ -159,11 +170,20 @@ def toast_third_person(assets, shift):
 
 
 def toast_first_person(assets, shift):
-    """The vanilla first-person idle with the arm moved up the screen."""
+    """The vanilla first-person idle, held still, with the arm tipped up and the drink kept as it was."""
     animation = json.loads(assets.read("Common/" + VANILLA_PREFIX + "Idle_FPS.blockyanim"))
     nodes = animation["nodeAnimations"]
     if not shift_position(nodes.get("R-Arm"), TOAST_FPS_ARM_SHIFT):
         sys.exit("The vanilla first-person idle no longer positions the right arm; the Toast needs a new base.")
+    arm, forearm, hand = (first_turn(nodes.get(bone)) for bone in ("R-Arm", "R-Forearm", "R-Hand"))
+    tip_up = forward(TOAST_FPS_ARM_FORWARD_DEGREES)
+    nodes["R-Arm"]["orientation"] = keyframes(combine(tip_up, arm))
+    nodes.setdefault("R-Forearm", empty_node())["orientation"] = keyframes(forearm)
+    # The hand turns back by exactly what the arm tipped, so the drink stays as upright as in the idle.
+    arm_and_forearm = combine(arm, forearm)
+    nodes.setdefault("R-Hand", empty_node())["orientation"] = keyframes(
+        combine(undo(arm_and_forearm), undo(tip_up), arm_and_forearm, hand)
+    )
     shift_first_person_item(nodes, shift)
     return animation
 
