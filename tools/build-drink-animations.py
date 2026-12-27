@@ -10,6 +10,10 @@ with the mouth when drinking.
 Drinking ("Consume") uses the vanilla potion drinking animation in both views.
 First person is otherwise left as vanilla.
 
+The Toast ("Toast") is a held pose with the arm forward and up and the drink a little above the
+head. Third person is built per set from the numbers below; first person is the vanilla idle with
+the arm moved up the screen.
+
 Usage: build-drink-animations.py [path to the game's Assets.zip]
 Run it again after changing a number below or after a game update, then ./deploy.sh.
 """
@@ -24,6 +28,14 @@ import zipfile
 # up to 90. More on the upper arm pushes the hand forward and up; more on the forearm tucks it in.
 UPPER_ARM_FORWARD_DEGREES = 20
 FOREARM_FORWARD_DEGREES = 70
+
+# The Toast, in the same degrees as above. The two add up to more than 90, which would tip the drink
+# back toward the player, so the drink is turned forward in the hand by the difference.
+TOAST_UPPER_ARM_FORWARD_DEGREES = 125
+TOAST_FOREARM_FORWARD_DEGREES = 15
+# First person: how far the arm moves from its vanilla idle spot on screen. Positive x is toward
+# the center of the screen, positive y is up, positive z is away from the camera.
+TOAST_FPS_ARM_SHIFT = (4, 16, 9)
 
 # One animation set per way of holding a drink: set name -> (folder for its third-person
 # animations, where the drink sits in the hand). The position is added to the vanilla item position
@@ -78,6 +90,37 @@ def shift_attachment(attachment, shift):
     return any(shift)
 
 
+def toast_third_person(assets, shift):
+    """The vanilla idle with the right arm raised and the drink kept upright."""
+    animation = json.loads(assets.read("Common/" + VANILLA_PREFIX + "Idle.blockyanim"))
+    nodes = animation["nodeAnimations"]
+    nodes["R-Arm"]["orientation"] = forward_turn(TOAST_UPPER_ARM_FORWARD_DEGREES)
+    nodes["R-Forearm"]["orientation"] = forward_turn(TOAST_FOREARM_FORWARD_DEGREES)
+    nodes.setdefault("R-Hand", empty_node())["orientation"] = []
+    attachment = nodes.setdefault("R-Attachment", empty_node())
+    shift_attachment(attachment, shift)
+    attachment["orientation"] = forward_turn(
+        90 - TOAST_UPPER_ARM_FORWARD_DEGREES - TOAST_FOREARM_FORWARD_DEGREES
+    )
+    return animation
+
+
+def toast_first_person(assets):
+    """The vanilla first-person idle with the arm moved up the screen."""
+    animation = json.loads(assets.read("Common/" + VANILLA_PREFIX + "Idle_FPS.blockyanim"))
+    for keyframe in animation["nodeAnimations"]["R-Arm"]["position"]:
+        for axis, amount in zip("xyz", TOAST_FPS_ARM_SHIFT):
+            keyframe["delta"][axis] = round(keyframe["delta"][axis] + amount, 4)
+    return animation
+
+
+def write_animation(folder, file_name, animation):
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, file_name), "w") as handle:
+        json.dump(animation, handle, indent=2)
+        handle.write("\n")
+
+
 def empty_node():
     return {"position": [], "orientation": [], "shapeStretch": [], "shapeVisible": [], "shapeUvOffset": []}
 
@@ -85,6 +128,12 @@ def empty_node():
 def main():
     assets = zipfile.ZipFile(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_ASSETS)
     item_set = json.loads(assets.read("Server/Item/Animations/Item.json"))
+    # One first-person Toast shared by every set; it sits outside the folders build_set clears.
+    write_animation(
+        os.path.join(RESOURCES, "Common", ANIMATION_ROOT + "FirstPerson"),
+        "Toast_FPS.blockyanim",
+        toast_first_person(assets),
+    )
     for set_name, (folder, shift) in SETS.items():
         build_set(assets, item_set, set_name, ANIMATION_ROOT + folder, shift)
 
@@ -135,6 +184,15 @@ def build_set(assets, item_set, set_name, animation_folder, shift):
             handle.write("\n")
         drink["ThirdPerson"] = animation_folder + "/Attacks_Drink_Drink.blockyanim"
     animations["Consume"] = drink
+
+    write_animation(target_folder, "Toast.blockyanim", toast_third_person(assets, shift))
+    animations["Toast"] = {
+        "ThirdPerson": animation_folder + "/Toast.blockyanim",
+        "ThirdPersonMoving": animation_folder + "/Toast.blockyanim",
+        "FirstPerson": ANIMATION_ROOT + "FirstPerson/Toast_FPS.blockyanim",
+        "BlendingDuration": 0.2,
+        "Looping": True,
+    }
 
     set_path = os.path.join(RESOURCES, "Server", "Item", "Animations", set_name + ".json")
     os.makedirs(os.path.dirname(set_path), exist_ok=True)

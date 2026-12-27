@@ -140,6 +140,13 @@
       "ThirdPerson": "Characters/Animations/Items/Main_Handed/Item/Attacks/Drink/Drink.blockyanim",
       "Speed": 1,
       "Looping": true
+    },
+    "Toast": {
+      "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPersonSoloCup/Toast.blockyanim",
+      "ThirdPersonMoving": "Characters/Animations/Items/MertiesMixology/ThirdPersonSoloCup/Toast.blockyanim",
+      "FirstPerson": "Characters/Animations/Items/MertiesMixology/FirstPerson/Toast_FPS.blockyanim",
+      "BlendingDuration": 0.2,
+      "Looping": true
     }
   }
 }

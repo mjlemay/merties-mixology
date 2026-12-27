@@ -1,0 +1,127 @@
+{
+  "TranslationProperties": {
+    "Name": "Crucible Seltzer",
+    "Description": "This dazzles with the embers of a dream from yesteryear. Raise it high before the sparks fizzle out."
+  },
+  "Parent": "Template_Food",
+  "Icon": "Icons/ItemsGenerated/Crucible_Seltzer.png",
+  "Categories": [
+    "Items.Foods"
+  ],
+  "Quality": "Rare",
+  "MaxStack": 16,
+  "Consumable": true,
+  "PlayerAnimationsId": "Mixology_Drink",
+  "Interactions": {
+    "Primary": "Mixology_Toast",
+    "Secondary": "Root_Secondary_Consume_Food_T1"
+  },
+  "InteractionVars": {
+    "Consume_Charge": {
+      "Interactions": [
+        {
+          "Parent": "Consume_Charge_Food_T1_Inner",
+          "Effects": {
+            "ItemAnimationId": "Consume",
+            "LocalSoundEventId": "SFX_Drink_Gulps_Local",
+            "WorldSoundEventId": "SFX_Drink_Gulps",
+            "ClearAnimationOnFinish": true,
+            "ClearSoundEventOnFinish": true
+          }
+        }
+      ]
+    },
+    "RemoveEffect": {
+      "Interactions": [
+        {
+          "Type": "Simple"
+        }
+      ]
+    },
+    "Effect": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "TooltipKey": "merties_mixology.tooltips.instantHeal",
+          "EffectId": "Mixology_Drink_Heal"
+        },
+        {
+          "Type": "ApplyEffect",
+          "TooltipKey": "merties_mixology.tooltips.healthDrain",
+          "EffectId": "Mixology_Intoxicated"
+        },
+        {
+          "Type": "ApplyEffect",
+          "TooltipKey": "merties_mixology.tooltips.staminaRegen",
+          "EffectId": "Mixology_Stimulated"
+        }
+      ]
+    },
+    "ConsumeSFX": {
+      "Interactions": [
+        {
+          "Parent": "Consume_SFX",
+          "Effects": {
+            "LocalSoundEventId": "SFX_Health_Potion_Low_Drink"
+          }
+        }
+      ]
+    },
+    "ConsumedSFX": {
+      "Interactions": [
+        {
+          "Parent": "Consumed_SFX",
+          "Effects": {
+            "LocalSoundEventId": "SFX_Potion_Drink_Success"
+          }
+        }
+      ]
+    }
+  },
+  "BlockType": {
+    "CustomModel": "Items/mm_champagne_flute.blockymodel",
+    "Opacity": "Transparent",
+    "RequiresAlphaBlending": true,
+    "CustomModelTexture": [
+      {
+        "Texture": "BlockTextures/mm_champagne_flute.png",
+        "Weight": 1
+      }
+    ],
+    "BlockParticleSetId": "GlassSmall",
+    "ParticleColor": "#e8a13a"
+  },
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Fire_Essence",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Life_Essence",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Mixology_Bar",
+        "Categories": [
+          "Mixology_Drinks"
+        ]
+      }
+    ]
+  },
+  "IconProperties": {
+    "Scale": 1.4,
+    "Rotation": [
+      6,
+      68,
+      20
+    ],
+    "Translation": [
+      1,
+      -9
+    ]
+  }
+}

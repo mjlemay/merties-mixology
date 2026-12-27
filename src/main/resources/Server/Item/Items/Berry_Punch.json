@@ -12,6 +12,10 @@
   "MaxStack": 16,
   "Consumable": true,
   "PlayerAnimationsId": "Mixology_Solo_Cup",
+  "Interactions": {
+    "Primary": "Mixology_Toast",
+    "Secondary": "Root_Secondary_Consume_Food_T1"
+  },
   "InteractionVars": {
     "Consume_Charge": {
       "Interactions": [

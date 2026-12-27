@@ -2,6 +2,15 @@
 
 All notable changes to Mertie's Mixology will be documented in this file.
 
+## [0.6.0] - 2026-12-27
+
+### Added
+- Crucible Seltzer: a Rare, special-occasion drink in a champagne flute, crafted at the Mixology Bar from one Fire Essence and one Life Essence. The Bartender does not sell it
+- The Toast: hold left-click to raise a drink high, release to lower it. Available on the Crucible Seltzer and Berry Punch
+
+### Changed
+- Left-click no longer punches while holding a Crucible Seltzer or Berry Punch; it toasts
+
 ## [0.3.0] - 2026-07-22
 
 ### Changed
