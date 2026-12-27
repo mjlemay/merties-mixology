@@ -154,8 +154,8 @@
           "time": 0,
           "delta": {
             "x": 1,
-            "y": 0,
-            "z": -5.4
+            "y": -3,
+            "z": -3.9
           },
           "interpolationType": "smooth"
         }
