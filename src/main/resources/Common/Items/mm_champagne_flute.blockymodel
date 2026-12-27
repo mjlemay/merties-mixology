@@ -17,37 +17,37 @@
           "back": {
             "offset": {"x": 0, "y": 0},
             "mirror": {"x": false, "y": false},
-            "angle": 0
+            "angle": 0, "transparent": true
           },
           "right": {
             "offset": {"x": 6, "y": 0},
             "mirror": {"x": false, "y": false},
-            "angle": 0
+            "angle": 0, "transparent": true
           },
           "front": {
             "offset": {"x": 0, "y": 9},
             "mirror": {"x": false, "y": false},
-            "angle": 0
+            "angle": 0, "transparent": true
           },
           "left": {
             "offset": {"x": 6, "y": 9},
             "mirror": {"x": false, "y": false},
-            "angle": 0
+            "angle": 0, "transparent": true
           },
           "top": {
             "offset": {"x": 12, "y": 0},
             "mirror": {"x": false, "y": false},
-            "angle": 0
+            "angle": 0, "transparent": true
           },
           "bottom": {
             "offset": {"x": 12, "y": 6},
             "mirror": {"x": false, "y": false},
-            "angle": 0
+            "angle": 0, "transparent": true
           }
         },
         "unwrapMode": "custom",
         "visible": true,
-        "doubleSided": false,
+        "doubleSided": true,
         "shadingMode": "flat"
       },
       "children": [
@@ -69,37 +69,37 @@
               "back": {
                 "offset": {"x": 2, "y": 2},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "right": {
                 "offset": {"x": 8, "y": 2},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "front": {
                 "offset": {"x": 0, "y": 11},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "left": {
                 "offset": {"x": 6, "y": 11},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "top": {
                 "offset": {"x": 12, "y": 0},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "bottom": {
                 "offset": {"x": 12, "y": 8},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               }
             },
             "unwrapMode": "custom",
             "visible": true,
-            "doubleSided": false,
+            "doubleSided": true,
             "shadingMode": "flat"
           }
         },
@@ -121,37 +121,37 @@
               "back": {
                 "offset": {"x": 6, "y": 18},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "right": {
                 "offset": {"x": 18, "y": 6},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "front": {
                 "offset": {"x": 18, "y": 9},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "left": {
                 "offset": {"x": 20, "y": 0},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "top": {
                 "offset": {"x": 16, "y": 12},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "bottom": {
                 "offset": {"x": 16, "y": 16},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               }
             },
             "unwrapMode": "custom",
             "visible": true,
-            "doubleSided": false,
+            "doubleSided": true,
             "shadingMode": "flat"
           }
         },
@@ -173,37 +173,37 @@
               "back": {
                 "offset": {"x": 0, "y": 18},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "right": {
                 "offset": {"x": 18, "y": 0},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "front": {
                 "offset": {"x": 2, "y": 18},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "left": {
                 "offset": {"x": 4, "y": 18},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "top": {
                 "offset": {"x": 10, "y": 18},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "bottom": {
                 "offset": {"x": 20, "y": 14},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               }
             },
             "unwrapMode": "custom",
             "visible": true,
-            "doubleSided": false,
+            "doubleSided": true,
             "shadingMode": "flat"
           }
         },
@@ -225,37 +225,37 @@
               "back": {
                 "offset": {"x": 20, "y": 3},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "right": {
                 "offset": {"x": 10, "y": 20},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "front": {
                 "offset": {"x": 20, "y": 12},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "left": {
                 "offset": {"x": 14, "y": 20},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "top": {
                 "offset": {"x": 12, "y": 12},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               },
               "bottom": {
                 "offset": {"x": 12, "y": 16},
                 "mirror": {"x": false, "y": false},
-                "angle": 0
+                "angle": 0, "transparent": true
               }
             },
             "unwrapMode": "custom",
             "visible": true,
-            "doubleSided": false,
+            "doubleSided": true,
             "shadingMode": "flat"
           }
         }
