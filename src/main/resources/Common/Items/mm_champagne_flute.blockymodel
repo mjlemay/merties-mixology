@@ -58,41 +58,41 @@
           "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "box",
-            "offset": {"x": 1, "y": 14.5, "z": 1},
+            "offset": {"x": 1, "y": 13.5, "z": 1},
             "stretch": {"x": 1, "y": 1, "z": 1},
             "settings": {
               "isPiece": false,
-              "size": {"x": 4, "y": 7, "z": 4},
+              "size": {"x": 4, "y": 5, "z": 4},
               "isStaticBox": true
             },
             "textureLayout": {
               "back": {
-                "offset": {"x": 2, "y": 2},
+                "offset": {"x": 20, "y": 16},
                 "mirror": {"x": false, "y": false},
                 "angle": 0, "transparent": true
               },
               "right": {
-                "offset": {"x": 8, "y": 2},
+                "offset": {"x": 6, "y": 21},
                 "mirror": {"x": false, "y": false},
                 "angle": 0, "transparent": true
               },
               "front": {
-                "offset": {"x": 0, "y": 11},
+                "offset": {"x": 18, "y": 21},
                 "mirror": {"x": false, "y": false},
                 "angle": 0, "transparent": true
               },
               "left": {
-                "offset": {"x": 6, "y": 11},
+                "offset": {"x": 10, "y": 22},
                 "mirror": {"x": false, "y": false},
                 "angle": 0, "transparent": true
               },
               "top": {
-                "offset": {"x": 12, "y": 0},
+                "offset": {"x": 14, "y": 22},
                 "mirror": {"x": false, "y": false},
                 "angle": 0, "transparent": true
               },
               "bottom": {
-                "offset": {"x": 12, "y": 8},
+                "offset": {"x": 22, "y": 21},
                 "mirror": {"x": false, "y": false},
                 "angle": 0, "transparent": true
               }
