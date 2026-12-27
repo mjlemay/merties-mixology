@@ -30,15 +30,16 @@ import zipfile
 UPPER_ARM_FORWARD_DEGREES = 20
 FOREARM_FORWARD_DEGREES = 70
 
-# The Toast, in the same degrees as above. The arm points up past level, so the wrist bends back
-# down by the last number. The drink is upright, and the hand level with the ground, when the three
-# add up to 90.
-TOAST_UPPER_ARM_FORWARD_DEGREES = 125
+# The Toast, in the same degrees as above. The arm points up past level, and the wrist bends back
+# down by whatever keeps the hand level with the ground and the drink upright. About 6 degrees on
+# the upper arm moves the hand up or down by one pixel.
+TOAST_UPPER_ARM_FORWARD_DEGREES = 119
 TOAST_FOREARM_FORWARD_DEGREES = 15
-TOAST_WRIST_FORWARD_DEGREES = -50
+# How far the raised arm swings out to the player's right, away from the face.
+TOAST_ARM_OUTWARD_DEGREES = 8
 # First person: how far the arm moves from its vanilla idle spot on screen. Positive x is toward
 # the center of the screen, positive y is up, positive z is away from the camera.
-TOAST_FPS_ARM_SHIFT = (4, 16, 9)
+TOAST_FPS_ARM_SHIFT = (4, 15, 9)
 
 # One animation set per way of holding a drink: set name -> (folder suffix for its animations,
 # where the drink sits in the hand in third person, the same for first person). Each position is
@@ -78,13 +79,25 @@ DRINK_ANIMATION = {
 }
 
 
-def forward_turn(degrees):
-    # "Forward" for an arm bone is a turn about the negative X axis.
+def forward_turn(degrees, outward_degrees=0):
+    # "Forward" for an arm bone is a turn about the negative X axis. "Outward" then swings the
+    # raised right arm about the body's upright (Y) axis toward the player's right, which is
+    # negative X. The two are combined as outward * forward.
     half = math.radians(degrees) / 2
+    outward_half = math.radians(-outward_degrees) / 2
+    sin_forward, cos_forward = math.sin(half), math.cos(half)
+    sin_outward, cos_outward = math.sin(outward_half), math.cos(outward_half)
+    delta = {
+        "x": -cos_outward * sin_forward,
+        "y": sin_outward * cos_forward,
+        "z": sin_outward * sin_forward,
+        "w": cos_outward * cos_forward,
+    }
     return [
         {
             "time": 0,
-            "delta": {"x": round(-math.sin(half), 6), "y": 0, "z": 0, "w": round(math.cos(half), 6)},
+            # "or 0" writes a zero as a plain 0, not 0.0 or -0.0, as the vanilla files do.
+            "delta": {axis: round(value, 6) or 0 for axis, value in delta.items()},
             "interpolationType": "smooth",
         }
     ]
@@ -104,9 +117,12 @@ def toast_third_person(assets, shift):
     """The vanilla idle with the right arm raised and the wrist bent level, so the drink is upright."""
     animation = json.loads(assets.read("Common/" + VANILLA_PREFIX + "Idle.blockyanim"))
     nodes = animation["nodeAnimations"]
-    nodes.setdefault("R-Arm", empty_node())["orientation"] = forward_turn(TOAST_UPPER_ARM_FORWARD_DEGREES)
+    nodes.setdefault("R-Arm", empty_node())["orientation"] = forward_turn(
+        TOAST_UPPER_ARM_FORWARD_DEGREES, TOAST_ARM_OUTWARD_DEGREES
+    )
     nodes.setdefault("R-Forearm", empty_node())["orientation"] = forward_turn(TOAST_FOREARM_FORWARD_DEGREES)
-    nodes.setdefault("R-Hand", empty_node())["orientation"] = forward_turn(TOAST_WRIST_FORWARD_DEGREES)
+    level_wrist = 90 - TOAST_UPPER_ARM_FORWARD_DEGREES - TOAST_FOREARM_FORWARD_DEGREES
+    nodes.setdefault("R-Hand", empty_node())["orientation"] = forward_turn(level_wrist)
     shift_position(nodes.get("R-Attachment"), shift)
     return animation
 
