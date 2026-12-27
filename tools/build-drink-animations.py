@@ -35,11 +35,13 @@ FOREARM_FORWARD_DEGREES = 70
 # the upper arm moves the hand up or down by one pixel.
 TOAST_UPPER_ARM_FORWARD_DEGREES = 119
 TOAST_FOREARM_FORWARD_DEGREES = 15
-# How far the raised arm swings out to the player's right, away from the face.
-TOAST_ARM_OUTWARD_DEGREES = 8
+# How far the raised arm swings out to the player's right, away from the body.
+TOAST_ARM_OUTWARD_DEGREES = 15
+# How far the level hand then turns back in toward the body, measured from where the arm points.
+TOAST_WRIST_INWARD_DEGREES = 30
 # First person: how far the arm moves from its vanilla idle spot on screen. Positive x is toward
 # the center of the screen, positive y is up, positive z is away from the camera.
-TOAST_FPS_ARM_SHIFT = (4, 15, 9)
+TOAST_FPS_ARM_SHIFT = (4, 24, 9)
 
 # One animation set per way of holding a drink: set name -> (folder suffix for its animations,
 # where the drink sits in the hand in third person, the same for first person). Each position is
@@ -79,28 +81,53 @@ DRINK_ANIMATION = {
 }
 
 
-def forward_turn(degrees, outward_degrees=0):
-    # "Forward" for an arm bone is a turn about the negative X axis. "Outward" then swings the
-    # raised right arm about the body's upright (Y) axis toward the player's right, which is
-    # negative X. The two are combined as outward * forward.
+def forward(degrees):
+    """A turn that swings an arm bone forward from hanging down: about the negative X axis."""
     half = math.radians(degrees) / 2
-    outward_half = math.radians(-outward_degrees) / 2
-    sin_forward, cos_forward = math.sin(half), math.cos(half)
-    sin_outward, cos_outward = math.sin(outward_half), math.cos(outward_half)
-    delta = {
-        "x": -cos_outward * sin_forward,
-        "y": sin_outward * cos_forward,
-        "z": sin_outward * sin_forward,
-        "w": cos_outward * cos_forward,
-    }
+    return (-math.sin(half), 0, 0, math.cos(half))
+
+
+def outward(degrees):
+    """A turn about the upright (Y) axis that swings a raised right arm out to the player's right.
+
+    The right arm is on the positive X side: the drink shifts above move toward the body's center
+    line with negative x.
+    """
+    half = math.radians(degrees) / 2
+    return (0, math.sin(half), 0, math.cos(half))
+
+
+def combine(*turns):
+    """One turn equal to the given turns (x, y, z, w), where each is made inside the one before."""
+    x, y, z, w = turns[0]
+    for bx, by, bz, bw in turns[1:]:
+        x, y, z, w = (
+            w * bx + x * bw + y * bz - z * by,
+            w * by - x * bz + y * bw + z * bx,
+            w * bz + x * by - y * bx + z * bw,
+            w * bw - x * bx - y * by - z * bz,
+        )
+    return (x, y, z, w)
+
+
+def undo(turn):
+    x, y, z, w = turn
+    return (-x, -y, -z, w)
+
+
+def keyframes(turn):
     return [
         {
             "time": 0,
             # "or 0" writes a zero as a plain 0, not 0.0 or -0.0, as the vanilla files do.
-            "delta": {axis: round(value, 6) or 0 for axis, value in delta.items()},
+            "delta": {axis: round(value, 6) or 0 for axis, value in zip("xyzw", turn)},
             "interpolationType": "smooth",
         }
     ]
+
+
+def forward_turn(degrees):
+    return keyframes(forward(degrees))
 
 
 def shift_position(node, shift):
@@ -117,12 +144,16 @@ def toast_third_person(assets, shift):
     """The vanilla idle with the right arm raised and the wrist bent level, so the drink is upright."""
     animation = json.loads(assets.read("Common/" + VANILLA_PREFIX + "Idle.blockyanim"))
     nodes = animation["nodeAnimations"]
-    nodes.setdefault("R-Arm", empty_node())["orientation"] = forward_turn(
-        TOAST_UPPER_ARM_FORWARD_DEGREES, TOAST_ARM_OUTWARD_DEGREES
+    nodes.setdefault("R-Arm", empty_node())["orientation"] = keyframes(
+        combine(outward(TOAST_ARM_OUTWARD_DEGREES), forward(TOAST_UPPER_ARM_FORWARD_DEGREES))
     )
     nodes.setdefault("R-Forearm", empty_node())["orientation"] = forward_turn(TOAST_FOREARM_FORWARD_DEGREES)
-    level_wrist = 90 - TOAST_UPPER_ARM_FORWARD_DEGREES - TOAST_FOREARM_FORWARD_DEGREES
-    nodes.setdefault("R-Hand", empty_node())["orientation"] = forward_turn(level_wrist)
+    # The hand should end up level (90 degrees forward) and turned inward. Its own turn is what is
+    # left after taking away the forward turns the upper arm and forearm have already made.
+    arm_forward = forward(TOAST_UPPER_ARM_FORWARD_DEGREES + TOAST_FOREARM_FORWARD_DEGREES)
+    nodes.setdefault("R-Hand", empty_node())["orientation"] = keyframes(
+        combine(undo(arm_forward), outward(-TOAST_WRIST_INWARD_DEGREES), forward(90))
+    )
     shift_position(nodes.get("R-Attachment"), shift)
     return animation
 
