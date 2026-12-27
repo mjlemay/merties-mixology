@@ -29,8 +29,9 @@ import zipfile
 UPPER_ARM_FORWARD_DEGREES = 20
 FOREARM_FORWARD_DEGREES = 70
 
-# The Toast, in the same degrees as above. The two add up to more than 90, which would tip the drink
-# back toward the player, so the drink is turned forward in the hand by the difference.
+# The Toast, in the same degrees as above. The two add up to more than 90, which on its own would
+# tip the top of the drink back toward the player, so the drink is turned back the other way in the
+# hand by the difference and stays upright.
 TOAST_UPPER_ARM_FORWARD_DEGREES = 125
 TOAST_FOREARM_FORWARD_DEGREES = 15
 # First person: how far the arm moves from its vanilla idle spot on screen. Positive x is toward
@@ -59,6 +60,10 @@ DEFAULT_ASSETS = os.path.expanduser(
 RESOURCES = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources")
 ANIMATION_ROOT = "Characters/Animations/Items/MertiesMixology/"
 VANILLA_PREFIX = "Characters/Animations/Items/Main_Handed/Item/"
+TOAST_FILE = "Toast.blockyanim"
+# One first-person Toast shared by every set. Its folder is not one that build_set clears.
+TOAST_FPS_FOLDER = ANIMATION_ROOT + "FirstPerson"
+TOAST_FPS_FILE = "Toast_FPS.blockyanim"
 # Copied from the animation set inside the vanilla Potion_Template item.
 DRINK_ANIMATION = {
     "FirstPerson": VANILLA_PREFIX + "Attacks/Drink/Drink_FPS.blockyanim",
@@ -80,11 +85,11 @@ def forward_turn(degrees):
     ]
 
 
-def shift_attachment(attachment, shift):
-    """Moves every item position keyframe by shift. Returns whether anything moved."""
-    if not attachment or not attachment["position"]:
+def shift_position(node, shift):
+    """Moves every position keyframe of a node by shift. Returns whether anything moved."""
+    if not node or not node["position"]:
         return False
-    for keyframe in attachment["position"]:
+    for keyframe in node["position"]:
         for axis, amount in zip("xyz", shift):
             keyframe["delta"][axis] = round(keyframe["delta"][axis] + amount, 4)
     return any(shift)
@@ -94,23 +99,22 @@ def toast_third_person(assets, shift):
     """The vanilla idle with the right arm raised and the drink kept upright."""
     animation = json.loads(assets.read("Common/" + VANILLA_PREFIX + "Idle.blockyanim"))
     nodes = animation["nodeAnimations"]
-    nodes["R-Arm"]["orientation"] = forward_turn(TOAST_UPPER_ARM_FORWARD_DEGREES)
-    nodes["R-Forearm"]["orientation"] = forward_turn(TOAST_FOREARM_FORWARD_DEGREES)
+    nodes.setdefault("R-Arm", empty_node())["orientation"] = forward_turn(TOAST_UPPER_ARM_FORWARD_DEGREES)
+    nodes.setdefault("R-Forearm", empty_node())["orientation"] = forward_turn(TOAST_FOREARM_FORWARD_DEGREES)
+    # A straight wrist, so the drink's turn below is the only thing deciding how upright it is.
     nodes.setdefault("R-Hand", empty_node())["orientation"] = []
     attachment = nodes.setdefault("R-Attachment", empty_node())
-    shift_attachment(attachment, shift)
-    attachment["orientation"] = forward_turn(
-        90 - TOAST_UPPER_ARM_FORWARD_DEGREES - TOAST_FOREARM_FORWARD_DEGREES
-    )
+    shift_position(attachment, shift)
+    upright_correction = 90 - TOAST_UPPER_ARM_FORWARD_DEGREES - TOAST_FOREARM_FORWARD_DEGREES
+    attachment["orientation"] = forward_turn(upright_correction)
     return animation
 
 
 def toast_first_person(assets):
     """The vanilla first-person idle with the arm moved up the screen."""
     animation = json.loads(assets.read("Common/" + VANILLA_PREFIX + "Idle_FPS.blockyanim"))
-    for keyframe in animation["nodeAnimations"]["R-Arm"]["position"]:
-        for axis, amount in zip("xyz", TOAST_FPS_ARM_SHIFT):
-            keyframe["delta"][axis] = round(keyframe["delta"][axis] + amount, 4)
+    if not shift_position(animation["nodeAnimations"].get("R-Arm"), TOAST_FPS_ARM_SHIFT):
+        sys.exit("The vanilla first-person idle no longer positions the right arm; the Toast needs a new base.")
     return animation
 
 
@@ -128,11 +132,8 @@ def empty_node():
 def main():
     assets = zipfile.ZipFile(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_ASSETS)
     item_set = json.loads(assets.read("Server/Item/Animations/Item.json"))
-    # One first-person Toast shared by every set; it sits outside the folders build_set clears.
     write_animation(
-        os.path.join(RESOURCES, "Common", ANIMATION_ROOT + "FirstPerson"),
-        "Toast_FPS.blockyanim",
-        toast_first_person(assets),
+        os.path.join(RESOURCES, "Common", TOAST_FPS_FOLDER), TOAST_FPS_FILE, toast_first_person(assets)
     )
     for set_name, (folder, shift) in SETS.items():
         build_set(assets, item_set, set_name, ANIMATION_ROOT + folder, shift)
@@ -157,7 +158,7 @@ def build_set(assets, item_set, set_name, animation_folder, shift):
             if (vanilla, posed) not in written:
                 animation = json.loads(assets.read("Common/" + vanilla))
                 nodes = animation["nodeAnimations"]
-                shifted = shift_attachment(nodes.get("R-Attachment"), shift)
+                shifted = shift_position(nodes.get("R-Attachment"), shift)
                 if posed:
                     nodes.setdefault("R-Arm", empty_node())["orientation"] = forward_turn(UPPER_ARM_FORWARD_DEGREES)
                     nodes.setdefault("R-Forearm", empty_node())["orientation"] = forward_turn(FOREARM_FORWARD_DEGREES)
@@ -166,9 +167,7 @@ def build_set(assets, item_set, set_name, animation_folder, shift):
                     written[(vanilla, posed)] = vanilla
                 else:
                     file_name = vanilla[len(VANILLA_PREFIX):].replace("/", "_")
-                    with open(os.path.join(target_folder, file_name), "w") as handle:
-                        json.dump(animation, handle, indent=2)
-                        handle.write("\n")
+                    write_animation(target_folder, file_name, animation)
                     written[(vanilla, posed)] = animation_folder + "/" + file_name
             changed[view] = written[(vanilla, posed)]
         if changed != entry:
@@ -178,18 +177,17 @@ def build_set(assets, item_set, set_name, animation_folder, shift):
     drink = dict(DRINK_ANIMATION)
     animation = json.loads(assets.read("Common/" + drink["ThirdPerson"]))
     # The potion animation puts the item at its own spot in the hand, so it needs the shift too.
-    if shift_attachment(animation["nodeAnimations"].get("R-Attachment"), shift):
-        with open(os.path.join(target_folder, "Attacks_Drink_Drink.blockyanim"), "w") as handle:
-            json.dump(animation, handle, indent=2)
-            handle.write("\n")
+    if shift_position(animation["nodeAnimations"].get("R-Attachment"), shift):
+        write_animation(target_folder, "Attacks_Drink_Drink.blockyanim", animation)
         drink["ThirdPerson"] = animation_folder + "/Attacks_Drink_Drink.blockyanim"
     animations["Consume"] = drink
 
-    write_animation(target_folder, "Toast.blockyanim", toast_third_person(assets, shift))
+    write_animation(target_folder, TOAST_FILE, toast_third_person(assets, shift))
     animations["Toast"] = {
-        "ThirdPerson": animation_folder + "/Toast.blockyanim",
-        "ThirdPersonMoving": animation_folder + "/Toast.blockyanim",
-        "FirstPerson": ANIMATION_ROOT + "FirstPerson/Toast_FPS.blockyanim",
+        "ThirdPerson": animation_folder + "/" + TOAST_FILE,
+        "ThirdPersonMoving": animation_folder + "/" + TOAST_FILE,
+        "FirstPerson": TOAST_FPS_FOLDER + "/" + TOAST_FPS_FILE,
+        # Seconds to ease into and out of the pose; the same as the holiday popper's offer.
         "BlendingDuration": 0.2,
         "Looping": True,
     }
