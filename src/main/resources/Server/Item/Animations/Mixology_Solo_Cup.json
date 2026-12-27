@@ -144,7 +144,7 @@
     "Toast": {
       "ThirdPerson": "Characters/Animations/Items/MertiesMixology/ThirdPersonSoloCup/Toast.blockyanim",
       "ThirdPersonMoving": "Characters/Animations/Items/MertiesMixology/ThirdPersonSoloCup/Toast.blockyanim",
-      "FirstPerson": "Characters/Animations/Items/MertiesMixology/FirstPerson/Toast_FPS.blockyanim",
+      "FirstPerson": "Characters/Animations/Items/MertiesMixology/FirstPersonSoloCup/Toast_FPS.blockyanim",
       "BlendingDuration": 0.2,
       "Looping": true
     }

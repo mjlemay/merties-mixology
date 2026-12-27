@@ -11,7 +11,7 @@
   "Quality": "Rare",
   "MaxStack": 16,
   "Consumable": true,
-  "PlayerAnimationsId": "Mixology_Drink",
+  "PlayerAnimationsId": "Mixology_Flute",
   "Interactions": {
     "Primary": "Mixology_Toast",
     "Secondary": "Root_Secondary_Consume_Food_T1"
