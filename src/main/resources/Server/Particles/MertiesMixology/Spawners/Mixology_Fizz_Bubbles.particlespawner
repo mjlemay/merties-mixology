@@ -4,7 +4,7 @@
   "EmitOffset": {
     "X": {
       "Min": 0,
-      "Max": 0.025
+      "Max": 0.012
     },
     "Y": {
       "Min": 0,
@@ -12,7 +12,7 @@
     },
     "Z": {
       "Min": 0,
-      "Max": 0.025
+      "Max": 0.012
     }
   },
   "ParticleRotationInfluence": "Billboard",
@@ -20,19 +20,19 @@
   "LightInfluence": 1,
   "ParticleRotateWithSpawner": false,
   "TrailSpawnerPositionMultiplier": 0,
-  "MaxConcurrentParticles": 3,
+  "MaxConcurrentParticles": 2,
   "ParticleLifeSpan": {
     "Min": 1.8,
     "Max": 2.2
   },
   "SpawnRate": {
-    "Min": 1,
-    "Max": 1.5
+    "Min": 0.6,
+    "Max": 0.9
   },
   "InitialVelocity": {
     "Speed": {
-      "Min": 0.032,
-      "Max": 0.038
+      "Min": 0.08,
+      "Max": 0.1
     },
     "Yaw": {
       "Min": 0,
