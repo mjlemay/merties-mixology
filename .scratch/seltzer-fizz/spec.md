@@ -1,6 +1,6 @@
 # The Fizz on the Crucible Seltzer
 
-Status: ready-for-agent
+Status: wontfix
 
 ## Problem Statement
 
@@ -87,3 +87,4 @@ Give the Crucible Seltzer a Fizz: a slow, sparse stream of tiny pale-gold bubble
 ## Comments
 
 - 2026-12-30: In game, bubbles one texture pixel across were too small to read through the glass and fluid. Mertie asked for bigger; they are now about two pixels across. This replaces user story 4's "about one texture pixel".
+- 2026-12-30: Built and tuned in game, then removed at Mertie's request: the bubbles did not add to the design. What was learned, in case it is tried again: a particle effect attaches at the centre of the targeted box; held-item particles need their colour set on the item or they draw black; and the fluid's texture is 80% opaque, which hides most of anything drawn inside it.

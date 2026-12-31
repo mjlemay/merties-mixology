@@ -15,7 +15,6 @@ A Hytale mod for creating custom cocktails and mixology workstations.
   - **Corn Cooler** — smooth corn beverage in a coupe glass
 - **Crucible Seltzer** — a Rare drink for special occasions, served in a champagne flute. Crafted
   at the Mixology Bar from one Fire Essence and one Life Essence. The Bartender does not sell it.
-  Its fluid has the Fizz: a slow stream of tiny bubbles, shown while the flute is held or placed.
 
 Each drink restores health on the spot, with a lingering stamina buff and a mild kick of
 poison — drink responsibly.
@@ -89,7 +88,7 @@ settings.gradle.kts   Plugin repositories and project name
 deploy.sh             Build + deploy to the local Hytale Mods folder
 tools/                Scripts that generate the drink carrying, drinking and toast animations,
                       and import the champagne flute from the shared models folder
-GLOSSARY.md           The mod's vocabulary: Drink, Fizz, Mixology Bar, Toast
+GLOSSARY.md           The mod's vocabulary: Drink, Mixology Bar, Toast
 ```
 
 ## Project history
