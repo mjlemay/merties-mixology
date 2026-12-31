@@ -20,7 +20,7 @@
       "PositionOffset": {
         "Y": -0.051
       },
-      "Color": "#fff6d6",
+      "Color": "#c26a00",
       "Scale": 1.3
     }
   ],
@@ -110,7 +110,7 @@
         "PositionOffset": {
           "Y": -0.1
         },
-        "Color": "#fff6d6"
+        "Color": "#c26a00"
       }
     ]
   },
