@@ -87,8 +87,9 @@ gradle.properties     Mod metadata and version
 build.gradle.kts      Gradle build and Hytale Gradle Plugin configuration
 settings.gradle.kts   Plugin repositories and project name
 deploy.sh             Build + deploy to the local Hytale Mods folder
-tools/                Script that generates the drink carrying, drinking and toast animations
-GLOSSARY.md           The mod's vocabulary: Drink, Mixology Bar, Toast
+tools/                Scripts that generate the drink carrying, drinking and toast animations,
+                      and import the champagne flute from the shared models folder
+GLOSSARY.md           The mod's vocabulary: Drink, Fizz, Mixology Bar, Toast
 ```
 
 ## Project history

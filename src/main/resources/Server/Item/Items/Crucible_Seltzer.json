@@ -108,9 +108,9 @@
         "TargetNodeName": "fluid--C1",
         "Scale": 2,
         "PositionOffset": {
-          "X": 0.03,
+          "X": 0.032,
           "Y": 0.34,
-          "Z": 0.03
+          "Z": 0.032
         }
       }
     ]

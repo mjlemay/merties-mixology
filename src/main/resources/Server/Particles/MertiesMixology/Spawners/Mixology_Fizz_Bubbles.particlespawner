@@ -4,7 +4,7 @@
   "EmitOffset": {
     "X": {
       "Min": 0,
-      "Max": 0.02
+      "Max": 0.025
     },
     "Y": {
       "Min": 0,
@@ -12,7 +12,7 @@
     },
     "Z": {
       "Min": 0,
-      "Max": 0.02
+      "Max": 0.025
     }
   },
   "ParticleRotationInfluence": "Billboard",
