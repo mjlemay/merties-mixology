@@ -60,10 +60,10 @@
         "Opacity": 0
       },
       "15": {
-        "Opacity": 0.9
+        "Opacity": 1
       },
       "80": {
-        "Opacity": 0.9
+        "Opacity": 1
       },
       "100": {
         "Opacity": 0
@@ -77,7 +77,7 @@
         }
       },
       "Opacity": 0,
-      "Color": "#d0b960"
+      "Color": "#fff6d6"
     }
   }
 }
