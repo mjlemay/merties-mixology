@@ -7,14 +7,17 @@ A Hytale mod for creating custom cocktails and mixology workstations.
 - **Mixology Bar** — a craftable bench (6 Wood Trunk + 3 Rock at a Workbench) with its own
   "Drinks" crafting category
 - **Mixology Crate** — a decorative storage crate for your finest beverages
-- **Four signature cocktails**, each crafted at the Mixology Bar from one produce item plus a
-  Life Essence, served in unique glassware:
-  - **Apple Martini** — crisp apple cocktail in a martini glass
-  - **Autumn Sip** — warm pumpkin beverage in a rustic pint glass
-  - **Berry Punch** — vibrant berry punch in a solo cup
-  - **Corn Cooler** — smooth corn beverage in a coupe glass
-- **Crucible Seltzer** — a Rare drink for special occasions, served in a champagne flute. Crafted
-  at the Mixology Bar from one Fire Essence and one Life Essence. The Bartender does not sell it.
+- **Seven drinks**, each made from one ingredient plus a Life Essence and served in its own
+  glassware. All are crafted at the Mixology Bar except the Aethereal Rosé:
+  - **Apple Martini** (Apple) — crisp apple drink in a martini glass
+  - **Autumn Sip** (Pumpkin) — warm pumpkin drink in a rustic pint glass
+  - **Berry Punch** (Red Berries) — vibrant berry punch in a solo cup
+  - **Corn Cooler** (Corn) — smooth, sweet corn drink in a coupe glass
+  - **Craft Weizen** (Wheat) — frothy wheat beer in a pint glass
+  - **Aethereal Rosé** (Elderberry) — Elder Lyren's floral, fruity signature drink. Its recipe
+    is not tied to the Mixology Bar
+  - **Crucible Seltzer** (Fire Essence) — a Rare drink for special occasions, in a champagne
+    flute. The Bartender does not sell it
 
 Each drink restores health on the spot, with a lingering stamina buff and a mild kick of
 poison — drink responsibly.
