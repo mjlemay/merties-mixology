@@ -83,3 +83,7 @@ Give the Crucible Seltzer a Fizz: a slow, sparse stream of tiny pale-gold bubble
 
 - Vocabulary is in the repo's `GLOSSARY.md`: Drink, Fizz, Mixology Bar, Toast.
 - The flute's model and texture are edited by Mertie in Blockbench and re-imported from the shared models folder. A fresh export drops the see-through flags, and can change the fluid box's size, which would need the spawner's area resized to match.
+
+## Comments
+
+- 2026-12-30: In game, bubbles one texture pixel across were too small to read through the glass and fluid. Mertie asked for bigger; they are now about two pixels across. This replaces user story 4's "about one texture pixel".

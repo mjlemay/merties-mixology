@@ -4,7 +4,7 @@
   "EmitOffset": {
     "X": {
       "Min": 0,
-      "Max": 0.018
+      "Max": 0.012
     },
     "Y": {
       "Min": 0,
@@ -12,7 +12,7 @@
     },
     "Z": {
       "Min": 0,
-      "Max": 0.018
+      "Max": 0.012
     }
   },
   "ParticleRotationInfluence": "Billboard",
@@ -72,8 +72,8 @@
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.018,
-          "Max": 0.022
+          "Min": 0.034,
+          "Max": 0.042
         }
       },
       "Opacity": 0,
