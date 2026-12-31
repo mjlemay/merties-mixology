@@ -4,35 +4,35 @@
   "EmitOffset": {
     "X": {
       "Min": 0,
-      "Max": 0.012
+      "Max": 0.018
     },
     "Y": {
       "Min": 0,
-      "Max": 0.005
+      "Max": 0.004
     },
     "Z": {
       "Min": 0,
-      "Max": 0.012
+      "Max": 0.018
     }
   },
   "ParticleRotationInfluence": "Billboard",
   "LinearFiltering": false,
-  "LightInfluence": 1,
+  "LightInfluence": 0,
   "ParticleRotateWithSpawner": false,
   "TrailSpawnerPositionMultiplier": 0,
-  "MaxConcurrentParticles": 2,
+  "MaxConcurrentParticles": 3,
   "ParticleLifeSpan": {
     "Min": 1.8,
     "Max": 2.2
   },
   "SpawnRate": {
-    "Min": 0.6,
-    "Max": 0.9
+    "Min": 1,
+    "Max": 1.5
   },
   "InitialVelocity": {
     "Speed": {
-      "Min": 0.08,
-      "Max": 0.1
+      "Min": 0.028,
+      "Max": 0.033
     },
     "Yaw": {
       "Min": 0,
@@ -72,8 +72,8 @@
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.016,
-          "Max": 0.022
+          "Min": 0.02,
+          "Max": 0.026
         }
       },
       "Opacity": 0,

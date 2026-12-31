@@ -18,10 +18,9 @@
       "TargetEntityPart": "PrimaryItem",
       "TargetNodeName": "fluid--C1",
       "PositionOffset": {
-        "X": 0.016,
-        "Y": 0.17,
-        "Z": 0.016
-      }
+        "Y": -0.031
+      },
+      "Color": "#fff6d6"
     }
   ],
   "Interactions": {
@@ -108,10 +107,9 @@
         "TargetNodeName": "fluid--C1",
         "Scale": 2,
         "PositionOffset": {
-          "X": 0.032,
-          "Y": 0.34,
-          "Z": 0.032
-        }
+          "Y": -0.0625
+        },
+        "Color": "#fff6d6"
       }
     ]
   },
