@@ -25,7 +25,8 @@ RESOURCES = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resour
 # The node the Fizz targets, and where its box sits: the box's center and size in model units.
 # Measured in game: the Fizz attaches at the center of this box, and its PositionOffset in
 # Crucible_Seltzer.json is in blocks from there, at 64 units per block when held and 32 when
-# placed. The offsets put the bubbles half a unit above the bottom of the box. If the box changes
+# placed. In practice the bubbles appear about 1.3 units higher than that sum says, so the offsets
+# aim that much lower to start them half a unit above the bottom of the box. If the box changes
 # height, change them to match, then update these.
 FLUID_NODE = "fluid--C1"
 FLUID_CENTER = {"x": 1, "y": 13.5, "z": 1}

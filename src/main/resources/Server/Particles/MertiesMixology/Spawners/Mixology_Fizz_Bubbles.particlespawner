@@ -1,5 +1,5 @@
 {
-  "RenderMode": "BlendAdd",
+  "RenderMode": "BlendLinear",
   "Shape": "Cube",
   "EmitOffset": {
     "X": {
@@ -31,8 +31,8 @@
   },
   "InitialVelocity": {
     "Speed": {
-      "Min": 0.028,
-      "Max": 0.033
+      "Min": 0.031,
+      "Max": 0.035
     },
     "Yaw": {
       "Min": 0,
@@ -72,8 +72,8 @@
     "InitialAnimationFrame": {
       "Scale": {
         "X": {
-          "Min": 0.02,
-          "Max": 0.026
+          "Min": 0.018,
+          "Max": 0.022
         }
       },
       "Opacity": 0,
