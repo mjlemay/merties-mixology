@@ -48,6 +48,17 @@ The jar is built to `build/libs/merties_mixology-<version>.jar`. The version is 
 This builds the mod, removes any older jars from the Hytale Mods folder
 (`~/Library/Application Support/Hytale/UserData/Mods/`), and copies the fresh jar in.
 
+The game treats a jar as read only, so the in-game asset editor cannot change it. To use the
+asset editor (for example to generate an item icon):
+
+```bash
+./deploy.sh --editable   # deploy the assets as a plain folder instead of the jar
+./deploy.sh --pull       # afterwards, copy the editor's changes back into the repo
+```
+
+Only one of the jar and the folder is deployed at a time. A plain `./deploy.sh` pulls the
+folder's changes back before replacing it with the jar.
+
 ## Development
 
 This project is built on the [Hytale Gradle Plugin](https://github.com/AzureDoom/Hytale-Gradle-Plugin)
