@@ -12,6 +12,18 @@
   "MaxStack": 16,
   "Consumable": true,
   "PlayerAnimationsId": "Mixology_Flute",
+  "Particles": [
+    {
+      "SystemId": "Mixology_Fizz",
+      "TargetEntityPart": "PrimaryItem",
+      "TargetNodeName": "fluid--C1",
+      "PositionOffset": {
+        "X": 0.016,
+        "Y": 0.17,
+        "Z": 0.016
+      }
+    }
+  ],
   "Interactions": {
     "Primary": "Mixology_Toast",
     "Secondary": "Root_Secondary_Consume_Food_T1"
@@ -89,7 +101,19 @@
       }
     ],
     "BlockParticleSetId": "GlassSmall",
-    "ParticleColor": "#d0b960"
+    "ParticleColor": "#d0b960",
+    "Particles": [
+      {
+        "SystemId": "Mixology_Fizz",
+        "TargetNodeName": "fluid--C1",
+        "Scale": 2,
+        "PositionOffset": {
+          "X": 0.03,
+          "Y": 0.34,
+          "Z": 0.03
+        }
+      }
+    ]
   },
   "Recipe": {
     "Input": [

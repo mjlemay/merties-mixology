@@ -1,0 +1,83 @@
+{
+  "RenderMode": "BlendAdd",
+  "Shape": "Cube",
+  "EmitOffset": {
+    "X": {
+      "Min": 0,
+      "Max": 0.02
+    },
+    "Y": {
+      "Min": 0,
+      "Max": 0.005
+    },
+    "Z": {
+      "Min": 0,
+      "Max": 0.02
+    }
+  },
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": false,
+  "LightInfluence": 1,
+  "ParticleRotateWithSpawner": false,
+  "TrailSpawnerPositionMultiplier": 0,
+  "MaxConcurrentParticles": 3,
+  "ParticleLifeSpan": {
+    "Min": 1.8,
+    "Max": 2.2
+  },
+  "SpawnRate": {
+    "Min": 1,
+    "Max": 1.5
+  },
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 0.032,
+      "Max": 0.038
+    },
+    "Yaw": {
+      "Min": 0,
+      "Max": 0
+    },
+    "Pitch": {
+      "Min": 90,
+      "Max": 90
+    }
+  },
+  "ParticleCollision": {
+    "BlockType": "None",
+    "Action": "Expire"
+  },
+  "Particle": {
+    "Texture": "Particles/Textures/Shapes/Bubble.png",
+    "FrameSize": {
+      "Width": 64,
+      "Height": 64
+    },
+    "ScaleRatioConstraint": "OneToOne",
+    "SoftParticles": "Disable",
+    "Animation": {
+      "0": {
+        "Opacity": 0
+      },
+      "15": {
+        "Opacity": 0.9
+      },
+      "80": {
+        "Opacity": 0.9
+      },
+      "100": {
+        "Opacity": 0
+      }
+    },
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.016,
+          "Max": 0.022
+        }
+      },
+      "Opacity": 0,
+      "Color": "#d0b960"
+    }
+  }
+}
